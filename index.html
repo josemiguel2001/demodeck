@@ -2,8 +2,158 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <title>My First Webpage</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>DemoDeck</title>
+
+        <!-- Google Fonts: Open Sans -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;700;800&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Main stylesheet -->
+        <link rel="stylesheet" href="styles.css" />
     </head>
 
-    <body></body>
+    <body>
+        <!-- ========================================
+             NAVIGATION BAR
+             ======================================== -->
+
+        <nav class="navbar" aria-label="Main navigation">
+            <div class="logo">DemoDeck</div>
+
+            <ul class="nav-links">
+                <li><a href="#">Library</a></li>
+                <li><a href="#">Profile</a></li>
+            </ul>
+        </nav>
+
+        <!-- ========================================
+             MAIN CONTENT
+             ======================================== -->
+
+        <main class="container">
+            <!-- ========================================
+                 CASSETTE LIBRARY
+                 ======================================== -->
+
+            <section class="tape-storage" aria-label="Demo library">
+                <!--
+                    Each cassette represents an individual demo.
+                    Custom data attributes identify the demo
+                    and its associated audio file.
+                -->
+
+                <article class="tape">
+                    <button
+                        class="cassette"
+                        type="button"
+                        data-demo-id="1"
+                        data-audio="assets/audio/demo01.mp3"
+                    >
+                        <span class="demo-title">parquedasavesv1</span>
+                        <span class="demo-author">Miguel</span>
+                    </button>
+                </article>
+
+                <article class="tape">
+                    <button
+                        class="cassette"
+                        type="button"
+                        data-demo-id="2"
+                        data-audio="assets/audio/demo02.mp3"
+                    >
+                        <span class="demo-title">ruasemsaida</span>
+                        <span class="demo-author">joeyramon</span>
+                    </button>
+                </article>
+
+                <!-- Empty storage compartment -->
+                <div class="tape empty" aria-hidden="true"></div>
+
+                <!-- Upload compartment: opens the upload modal -->
+                <div class="tape upload-slot">
+                    <button
+                        class="add-demo"
+                        type="button"
+                        onclick="
+                            document.getElementById('upload-modal').showModal()
+                        "
+                    >
+                        + UPLOAD DEMO
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================
+                 DEMO UPLOAD MODAL
+                 ======================================== -->
+
+            <!--
+                Native HTML dialog used to collect new demo information.
+                Opens through showModal() and closes through close().
+            -->
+
+            <dialog id="upload-modal" aria-labelledby="upload-title">
+                <section class="upload-demo">
+                    <h2 id="upload-title">Upload demo</h2>
+
+                    <!-- Song title input -->
+                    <div class="song-title">
+                        <label for="song-title-input">Song title</label>
+
+                        <input
+                            type="text"
+                            id="song-title-input"
+                            name="song-title"
+                            placeholder="Song title"
+                        />
+                    </div>
+
+                    <!-- Audio file selection -->
+                    <div class="audio-file">
+                        <label for="audio-file-selector">
+                            Select audio file
+                        </label>
+
+                        <input
+                            type="file"
+                            id="audio-file-selector"
+                            accept=".mp3,.wav,.ogg"
+                        />
+                    </div>
+
+                    <!-- Optional custom cassette artwork -->
+                    <div class="artwork">
+                        <label for="artwork-selector"> Select artwork </label>
+
+                        <input
+                            type="file"
+                            id="artwork-selector"
+                            accept=".png,.jpg,.jpeg,.svg,.pdf"
+                        />
+                    </div>
+
+                    <!-- Upload confirmation button -->
+                    <div class="upload-confirm">
+                        <button class="confirm" type="button">
+                            Upload demo
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Closes the modal without uploading a demo -->
+                <button
+                    type="button"
+                    class="close-modal"
+                    onclick="document.getElementById('upload-modal').close()"
+                >
+                    Cancel
+                </button>
+            </dialog>
+        </main>
+    </body>
 </html>

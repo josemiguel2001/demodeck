@@ -1,0 +1,232 @@
+/* ========================================
+   GLOBAL STYLES
+   ======================================== */
+
+body {
+    margin: 0;
+    font-family: "Open Sans", sans-serif;
+}
+
+h3 {
+    font-weight: 500;
+}
+
+/* Defines the main content's outer spacing. */
+.container {
+    margin: 15px 30px;
+}
+
+/* ========================================
+   NAVIGATION BAR
+   ======================================== */
+
+/* Positions the logo and navigation links
+   at opposite ends of the navbar. */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(27, 30, 33);
+    color: white;
+    padding: 15px 30px;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 20px;
+    color: orange;
+}
+
+/* Displays navigation links horizontally
+   and removes default list styling. */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: orange;
+    text-decoration: underline;
+}
+
+/* ========================================
+   DEMO UPLOAD FORM
+   ======================================== */
+
+/* Arranges upload fields vertically. */
+.upload-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.upload-demo label {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.upload-confirm {
+    margin-top: 25px;
+}
+
+/* Simulates a physical confirmation button. */
+button.confirm {
+    font-size: 20px;
+    padding: 10px 20px;
+    display: block;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 10px;
+    background: orange;
+    box-shadow: 0 6px 0 darkorange;
+}
+
+/* Creates a physical pressing effect. */
+button.confirm:active {
+    box-shadow: none;
+    transform: translateY(6px);
+}
+
+/* ========================================
+   CASSETTE LIBRARY
+   ======================================== */
+
+/* Represents the wooden cassette storage rack.
+   Compartments are arranged vertically. */
+.tape-storage {
+    background-color: #69513e;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 5px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Represents an individual storage compartment.
+   The inner shadow creates a sense of depth. */
+.tape {
+    background-color: #292725;
+    padding: 5px;
+    border-radius: 3px;
+    box-shadow: inset 0 3px 6px #00000080;
+}
+
+/* Represents a cassette spine.
+   The entire cassette acts as a selection button. */
+.cassette {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+
+    background-color: #e4d6ad;
+    color: #292725;
+    border: 1px solid #b8aa85;
+    border-radius: 2px;
+
+    cursor: pointer;
+}
+
+/* Cassette label typography. */
+.demo-title {
+    font-size: 16px;
+    font-style: italic;
+}
+
+.demo-author {
+    font-size: 12px;
+}
+
+/* ========================================
+   CASSETTE COLOR PALETTE
+   ======================================== */
+
+/* Cycles through five colors based on cassette
+   position as the tape collection grows. */
+
+.tape:nth-child(5n + 1) .cassette {
+    background-color: #e4d6ad;
+}
+
+.tape:nth-child(5n + 2) .cassette {
+    background-color: #c1c9b5;
+}
+
+.tape:nth-child(5n + 3) .cassette {
+    background-color: #d6b18c;
+}
+
+.tape:nth-child(5n + 4) .cassette {
+    background-color: #bfcbd8;
+}
+
+.tape:nth-child(5n + 5) .cassette {
+    background-color: #e0b6b6;
+}
+
+/* ========================================
+   ADDITIONAL STORAGE COMPARTMENTS
+   ======================================== */
+
+/* Preserves an empty compartment below
+   the existing cassette collection. */
+.tape.empty {
+    min-height: 38px;
+}
+
+/* Represents the compartment used to
+   open the demo upload modal. */
+.add-demo {
+    width: 100%;
+    min-height: 38px;
+    background: transparent;
+    color: orange;
+    border: 1px dashed #8d8273;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.add-demo:hover {
+    background-color: #ffffff10;
+}
+
+/* ========================================
+   UPLOAD MODAL
+   ======================================== */
+
+/* Defines the appearance and responsive
+   width of the upload dialog. */
+#upload-modal {
+    width: 90%;
+    max-width: 450px;
+    box-sizing: border-box;
+    padding: 25px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px #00000050;
+}
+
+/* Darkens the page behind the active modal. */
+#upload-modal::backdrop {
+    background-color: #00000080;
+}
