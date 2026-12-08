@@ -106,14 +106,13 @@ button.confirm:active {
 /* Represents the wooden cassette storage rack.
    Compartments are arranged vertically. */
 .tape-storage {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     background-color: #69513e;
     width: 100%;
     box-sizing: border-box;
     padding: 12px;
     border-radius: 5px;
-
-    display: flex;
-    flex-direction: column;
     gap: 8px;
 }
 
@@ -229,4 +228,93 @@ button.confirm:active {
 /* Darkens the page behind the active modal. */
 #upload-modal::backdrop {
     background-color: #00000080;
+}
+.tape-deck {
+    --deck-height: 300px;
+    margin: 0 30px;
+    height: var(--deck-height);
+    display: grid;
+    grid-template-columns: calc(var(--deck-height) * 100 / 64) 1fr;
+    grid-template-rows: 2fr 1fr;
+    gap: 15px;
+}
+
+.cassette-bay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-row: span 2;
+    background-color: transparent;
+}
+
+.cassette-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background-color: #292725;
+    border-radius: 5px;
+    padding: 15px;
+}
+
+.cassette-label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    background-color: #e9a326;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.cassette-title {
+    width: 90%;
+    text-align: center;
+    font-size: 1rem;
+    font-style: italic;
+    color: #292725;
+    border-bottom: 1px solid #705020;
+    padding-bottom: 5px;
+}
+
+.reels {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 85%;
+    padding: 8px;
+    box-sizing: border-box;
+    background-color: #111111;
+    border-radius: 999px;
+}
+
+.reel {
+    width: 28%;
+    aspect-ratio: 1 / 1;
+    background-color: #c8c8be;
+    border-radius: 50%;
+    border: 3px solid #777;
+    box-sizing: border-box;
+}
+
+.deck-display {
+    display: flex;
+    justify-content: space-around;
+    background-color: lightskyblue;
+}
+.deck-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    background-color: lightgreen;
+}
+
+.tape-deck > * {
+    border-radius: 5px;
 }
