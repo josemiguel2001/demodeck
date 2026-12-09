@@ -183,20 +183,73 @@
                     <div class="cassette-label">
                         <span class="cassette-title">cassette title</span>
                         <div class="reels">
-                            <div class="reel"></div>
-                            <div class="reel"></div>
+                            <div class="reel">
+                                <svg class="reel-mechanism" viewBox="0 0 100 100"
+                                         aria-hidden="true">
+                                        <g fill="#40413e">
+                                            <rect x="43" y="10" width="14" height="80"/>
+                                            <rect x="43" y="10" width="14" height="80"
+                                                  transform="rotate(60 50 50)"/>
+                                            <rect x="43" y="10" width="14" height="80"
+                                                  transform="rotate(120 50 50)"/>
+                                            <circle cx="50" cy="50" r="30"/>
+                                        </g>
+                                    </svg>
+                            </div>
+                            <div class="tape-window"></div>
+                            <div class="reel">
+                                <svg class="reel-mechanism" viewBox="0 0 100 100"
+                                         aria-hidden="true">
+                                        <g fill="#40413e">
+                                            <rect x="43" y="10" width="14" height="80"/>
+                                            <rect x="43" y="10" width="14" height="80"
+                                                  transform="rotate(60 50 50)"/>
+                                            <rect x="43" y="10" width="14" height="80"
+                                                  transform="rotate(120 50 50)"/>
+                                            <circle cx="50" cy="50" r="30"/>
+                                        </g>
+                                    </svg>
+                            </div>
                         </div>
+                    </div>
+                    <div class="bottom-label">
+                        <span class="demodeck">DEMODECK</span>
+                        <span class="year">27'</span>
                     </div>
                 </div>
             </div>
             <div class="deck-display">
-                <div class="demo-duration">
-                    <span>04:12</span>
+                <div class="playback">
+                    <div class="playback-time">
+                        <span>02:35</span>
+                    </div>
+                    <div class="slash">
+                        <span>/</span>
+                    </div>
+                    <div class="demo-duration">
+                        <span>04:12</span>
+                    </div>
+
+
                 </div>
-                <div class="playback-time">
-                    <span>02:35</span>
+                <div class="audio-meter-bridge">
+                    <div class="meter-channel" data-channel="left">
+                        <span class="channel-label">L</span>
+                        <div class="meter-segments">
+                            <span class="meter-segment"></span>
+                            <span class="meter-segment"></span>
+                            <span class="meter-segment"></span>
+                        </div>
+                    </div>
+                    <div class="meter-channel" data-channel="right">
+                        <span class="channel-label">R</span>
+                        <div class="meter-segments">
+                            <span class="meter-segment"></span>
+                            <span class="meter-segment"></span>
+                            <span class="meter-segment"></span>
+                        </div>
+                    </div>
                 </div>
-                <div class="audio-meter-bridge"></div>
             </div>
             <div class="deck-controls">
                 <button class="rew">REW</>
