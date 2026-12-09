@@ -278,8 +278,8 @@ button.confirm:active {
 .cassette-title {
     width: 90%;
     text-align: center;
-    font-size: 1rem;
-    font-style: italic;
+    font-family: "Shadows Into Light";
+    font-size: 1.6rem;
     color: #292725;
     border-bottom: 1px solid #705020;
     padding-bottom: 5px;
@@ -334,32 +334,35 @@ button.confirm:active {
     height: 85%;
     transform-origin: center;
 }
-
 .deck-display {
     display: flex;
     flex-direction: column;
     justify-content: space-around;
-    background-color: lightskyblue;
+    background-color: rgb(2, 59, 77);
 }
-.playback > span {
-    font-size: 0.6em;
-}
+
 .playback {
     display: flex;
-    justify-content: center;
-    align-items: baseline;
-    gap: 15px;
-    font-size: clamp(24px, 4vw, 64px);
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 25px;
+    font-family: "Mohave", sans-serif;
+    font-size: 80px;
+    line-height: 1;
+    color: #a1cfc4;
 }
+
 .playback-time {
     font-size: 1em;
+    color: lightgoldenrodyellow;
+    text-shadow: 0 0 4px rgba(255, 249, 205, 0.42);
 }
 
 .demo-duration {
-    color: #c1c9b5;
-    font-size: 0.6em;
+    font-size: 0.435em;
+    padding-top: 0.12em;
+    text-shadow: 0 0 4px rgba(161, 207, 196, 0.42);
 }
-
 .audio-meter-bridge {
     display: grid;
     gap: 10px;
@@ -376,17 +379,27 @@ button.confirm:active {
     width: 15px;
     flex-shrink: 0;
     text-align: center;
+    color: white;
 }
 
 .meter-segment {
     background-color: lightgreen;
-    height: 16px;
+    height: 12px;
     border-radius: 1px;
+    box-shadow: 0 0 5px rgba(144, 238, 144, 0.42);
 }
 
+.meter-segment:nth-child(n + 12):nth-child(-n + 14) {
+    background-color: #e9a326;
+    box-shadow: 0 0 5px rgba(233, 163, 38, 0.42);
+}
+.meter-segment:nth-child(n + 15):nth-child(-n + 18) {
+    background-color: #e05252;
+    box-shadow: 0 0 5px rgba(224, 82, 82, 0.42);
+}
 .meter-segments {
     display: grid;
-    grid-template-columns: repeat(16, 1fr);
+    grid-template-columns: repeat(18, 1fr);
     gap: 4px;
     flex: 1;
 }
