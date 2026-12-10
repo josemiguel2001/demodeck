@@ -222,13 +222,37 @@
                     <div class="playback-time">
                         <span>02:35</span>
                     </div>
-                    <div class="demo-duration">
-                        <span>04:12</span>
+                    <div class="technical">
+                        <span class="mp3">MP3</span>
+                        <span class="sample-rate">44.1 kHz</span>
+                        <span class ="bit-depth">320 kbps</span>
                     </div>
-
-
+                    <div class="right-info">
+                        <div class="demo-duration">
+                            <span>04:12</span>
+                        </div>
+                        <div class="info">
+                            <span class="play">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <polygon points="6,3 21,12 6,21"/>
+                                </svg>PLAY</span>
+                            <span class="line"></span>
+                            <span class="stereo">STEREO</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="audio-meter-bridge">
+                    <div class="dbfs-scale-meter">
+                        <span class="scale-label">dB</span>
+                        <div class="numbers">
+                            <span class="scale-numbers">-40</span>
+                            <span class="scale-numbers">-30</span>
+                            <span class="scale-numbers">-20</span>
+                            <span class="scale-numbers">-10</span>
+                            <span class="scale-numbers">-6</span>
+                            <span class="scale-numbers">-3</span>
+                            <span class="scale-numbers">0</span></div>
+                    </div>
                     <div class="meter-channel" data-channel="left">
                         <span class="channel-label">L</span>
                         <div class="meter-segments">
@@ -282,7 +306,10 @@
                 <button class="play">PLAY</button>
                 <button class="STOP">STOP</>
                 <button class="FF">FF</button>
-                <div class="volume-knob"></div>
+                <div class="volume">
+                    <div class="volume-knob"></div>
+                    <span class="volume-label">VOLUME</span>
+                </div>
             </div>
         </section>
     </body>
