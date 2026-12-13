@@ -1,7 +1,3 @@
-/* ========================================
-   GLOBAL STYLES
-   ======================================== */
-
 body {
     margin: 0;
     font-family: "Open Sans", sans-serif;
@@ -11,16 +7,11 @@ h3 {
     font-weight: 500;
 }
 
-/* Defines the main content's outer spacing. */
 .container {
     margin: 15px 30px;
 }
 
-/* ========================================
-   NAVIGATION BAR
-   ======================================== */
-
-/* Positions the logo and navigation links
+/* Nav-bar - Logo and navigation links
    at opposite ends of the navbar. */
 .navbar {
     display: flex;
@@ -57,11 +48,6 @@ h3 {
     text-decoration: underline;
 }
 
-/* ========================================
-   DEMO UPLOAD FORM
-   ======================================== */
-
-/* Arranges upload fields vertically. */
 .upload-demo {
     display: flex;
     flex-direction: column;
@@ -79,8 +65,12 @@ h3 {
     margin-top: 25px;
 }
 
-/* Simulates a physical confirmation button. */
 button.confirm {
+    transition:
+        transform 0.08s,
+        box-shadow 0.08s;
+    font-family: inherit;
+    font-weight: 700;
     font-size: 20px;
     padding: 10px 20px;
     display: block;
@@ -89,19 +79,30 @@ button.confirm {
     box-sizing: border-box;
     border: none;
     border-radius: 10px;
-    background: orange;
+    background-color: orange;
     box-shadow: 0 6px 0 darkorange;
 }
 
-/* Creates a physical pressing effect. */
+/* Animates the pressing of the button */
 button.confirm:active {
     box-shadow: none;
     transform: translateY(6px);
 }
+button.close-modal {
+    display: block;
+    margin: 20px auto 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    background-color: transparent;
+    color: #777;
+    border: none;
+    cursor: pointer;
+}
 
-/* ========================================
-   CASSETTE LIBRARY
-   ======================================== */
+button.cancel:hover {
+    text-decoration: underline;
+}
 
 /* Represents the wooden cassette storage rack.
    Compartments are arranged vertically. */
@@ -116,8 +117,7 @@ button.confirm:active {
     gap: 8px;
 }
 
-/* Represents an individual storage compartment.
-   The inner shadow creates a sense of depth. */
+/* Represents an individual storage compartment.*/
 .tape {
     background-color: #292725;
     padding: 5px;
@@ -155,11 +155,7 @@ button.confirm:active {
     font-size: 12px;
 }
 
-/* ========================================
-   CASSETTE COLOR PALETTE
-   ======================================== */
-
-/* Cycles through five colors based on cassette
+/* Cassete color selector - Cycles through five colors based on cassette
    position as the tape collection grows. */
 
 .tape:nth-child(5n + 1) .cassette {
@@ -182,12 +178,6 @@ button.confirm:active {
     background-color: #e0b6b6;
 }
 
-/* ========================================
-   ADDITIONAL STORAGE COMPARTMENTS
-   ======================================== */
-
-/* Preserves an empty compartment below
-   the existing cassette collection. */
 .tape.empty {
     min-height: 38px;
 }
@@ -209,10 +199,6 @@ button.confirm:active {
     background-color: #ffffff10;
 }
 
-/* ========================================
-   UPLOAD MODAL
-   ======================================== */
-
 /* Defines the appearance and responsive
    width of the upload dialog. */
 #upload-modal {
@@ -229,6 +215,8 @@ button.confirm:active {
 #upload-modal::backdrop {
     background-color: #00000080;
 }
+
+/* Organizes the bottom half of the page into a tape-deck style visual. */
 .tape-deck {
     --deck-height: 300px;
     margin: 0 30px;
@@ -239,6 +227,7 @@ button.confirm:active {
     gap: 15px;
 }
 
+/* Background definitions for the main cassette representation */
 .cassette-bay {
     display: flex;
     align-items: center;
@@ -247,6 +236,7 @@ button.confirm:active {
     background-color: transparent;
 }
 
+/* Main cassete representation */
 .cassette-body {
     display: flex;
     flex-direction: column;
@@ -261,6 +251,7 @@ button.confirm:active {
     padding: 15px;
 }
 
+/* Tape label containing demo informations */
 .cassette-label {
     display: flex;
     flex-direction: column;
@@ -275,6 +266,7 @@ button.confirm:active {
     padding: 10px;
 }
 
+/* Shows the demo song title on the cassette label */
 .cassette-title {
     width: 90%;
     text-align: center;
@@ -285,17 +277,7 @@ button.confirm:active {
     padding-bottom: 5px;
 }
 
-.reels {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 70%;
-    padding: 8px;
-    box-sizing: border-box;
-    background-color: #111111;
-    border: 2px solid #777;
-    border-radius: 999px;
-}
+/* Decorative element between the reels */
 .tape-window {
     width: 40%;
     background-color: #505050;
@@ -304,6 +286,9 @@ button.confirm:active {
     border: 2px solid #777;
     box-sizing: border-box;
 }
+
+/* Small styling on bottom of the tape. */
+/* Shows platform name and current date */
 .bottom-label {
     width: 100%;
     display: flex;
@@ -317,6 +302,7 @@ button.confirm:active {
     font-weight: 700;
     flex-shrink: 0;
 }
+/* Generates and organizes both tape reels using HTML elements */
 .reel {
     display: flex;
     justify-content: center;
@@ -329,11 +315,27 @@ button.confirm:active {
     box-sizing: border-box;
 }
 
+/* Defines the alignment of the two cassette reels */
+.reels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 70%;
+    padding: 8px;
+    box-sizing: border-box;
+    background-color: #111111;
+    border: 2px solid #777;
+    border-radius: 999px;
+}
+
+/* Visual representation of the spinning reel mechanism */
 .reel-mechanism {
     width: 85%;
     height: 85%;
     transform-origin: center;
 }
+
+/* Main container for tape deck display elements */
 .deck-display {
     display: flex;
     flex-direction: column;
@@ -343,73 +345,7 @@ button.confirm:active {
     background-color: rgb(2, 59, 77);
 }
 
-.playback-time {
-    font-size: 1em;
-    color: lightgoldenrodyellow;
-    text-shadow: 0 0 4px rgba(255, 249, 205, 0.42);
-}
-
-.audio-meter-bridge {
-    display: grid;
-    gap: 8px;
-    padding: 0;
-}
-
-.audio-meter-bridge::before {
-    content: "";
-    width: 100%;
-    height: 1px;
-    background-color: #a1cfc4;
-    opacity: 0.35;
-}
-
-.meter-channel {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.channel-label {
-    width: 15px;
-    flex-shrink: 0;
-    text-align: center;
-    color: white;
-}
-
-.meter-segment {
-    background-color: lightgreen;
-    height: 14px;
-    border-radius: 1px;
-    box-shadow: 0 0 5px rgba(144, 238, 144, 0.42);
-}
-
-.meter-segment:nth-child(n + 12):nth-child(-n + 14) {
-    background-color: #e9a326;
-    box-shadow: 0 0 5px rgba(233, 163, 38, 0.42);
-}
-.meter-segment:nth-child(n + 15):nth-child(-n + 18) {
-    background-color: #e05252;
-    box-shadow: 0 0 5px rgba(224, 82, 82, 0.42);
-}
-.numbers,
-.meter-segments {
-    display: grid;
-    grid-template-columns: repeat(18, 1fr);
-    gap: 4px;
-    flex: 1;
-}
-
-.deck-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    background-color: lightgreen;
-}
-
-.tape-deck > * {
-    border-radius: 5px;
-}
-
+/* Main container for playback informations */
 .playback {
     display: flex;
     justify-content: space-between;
@@ -420,13 +356,13 @@ button.confirm:active {
     line-height: 1;
     color: #a1cfc4;
 }
-
+/* Bigger number of the deck display */
 .playback-time {
     font-size: 1.2em;
     color: lightgoldenrodyellow;
     text-shadow: 0 0 4px rgba(255, 249, 205, 0.42);
 }
-
+/* Display song format, sample rate and bit-depth */
 .technical {
     display: flex;
     flex-direction: column;
@@ -440,20 +376,7 @@ button.confirm:active {
     font-weight: 700;
 }
 
-.right-info {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.1em;
-}
-
-.demo-duration {
-    font-size: 0.6em;
-    text-align: center;
-    letter-spacing: 0.05em;
-    text-shadow: 0 0 4px rgba(161, 207, 196, 0.42);
-}
-
+/* Main container for organizing demo informations on the display */
 .info {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -487,22 +410,101 @@ button.confirm:active {
     text-align: center;
 }
 
-.dbfs-scale-meter {
+/* Small complementation for playback info on right side of the deck display */
+.right-info {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.1em;
+}
+
+/* Total demo duration time */
+.demo-duration {
+    font-size: 0.6em;
+    text-align: center;
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 4px rgba(161, 207, 196, 0.42);
+}
+
+.audio-meter-bridge {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+}
+
+/* Displays meter-bridge marker */
+.audio-meter-bridge::before {
+    content: "";
+    width: 100%;
+    height: 1px;
+    background-color: #a1cfc4;
+    opacity: 0.35;
+}
+/* Defines the properties for each audio meter channel (L and R) */
+.meter-channel {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
+/* Identifies each audio channel (L and R) */
+.channel-label {
+    width: 15px;
+    flex-shrink: 0;
+    text-align: center;
+    color: white;
+}
+
+/* Stylizes each meter segment of meter-channel */
+.meter-segment {
+    background-color: lightgreen;
+    height: 14px;
+    border-radius: 1px;
+    box-shadow: 0 0 5px rgba(144, 238, 144, 0.42);
+}
+
+/* Sets appropriate interval for segment color changing in order to achieve*/
+/* accurate volume representation on both channels of audio meter */
+.meter-segment:nth-child(n + 12):nth-child(-n + 14) {
+    background-color: #e9a326;
+    box-shadow: 0 0 5px rgba(233, 163, 38, 0.42);
+}
+.meter-segment:nth-child(n + 15):nth-child(-n + 18) {
+    background-color: #e05252;
+    box-shadow: 0 0 5px rgba(224, 82, 82, 0.42);
+}
+
+/* Stylizes the numbers of the meter-scale */
+/* Not associated with dbfs-scale-meter */
+/* in order to be correctly align with each segment */
+.numbers,
+.meter-segments {
+    display: grid;
+    grid-template-columns: repeat(18, 1fr);
+    gap: 4px;
+    flex: 1;
+}
+
+/* Universal selector for border-radius styling on all .tape-deck elements */
+.tape-deck > * {
+    border-radius: 5px;
+}
+
+/* Main container for scale-meter elements */
+.dbfs-scale-meter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Mohave", sans-serif;
+    font-size: 12px;
+    color: #a1cfc4;
+}
+
+/* Position the 'dB' marker on top of L/R meter channels*/
 .scale-label {
     width: 15px;
     flex-shrink: 0;
     text-align: center;
-}
-
-.dbfs-scale-meter {
-    font-family: "Mohave", sans-serif;
-    font-size: 12px;
-    color: #a1cfc4;
 }
 
 .scale-numbers {
@@ -512,6 +514,7 @@ button.confirm:active {
     gap: 0.3em;
 }
 
+/* Generates each scale-number marker */
 .scale-numbers::after {
     content: "";
     width: 1px;
@@ -519,6 +522,8 @@ button.confirm:active {
     background-color: currentColor;
     opacity: 0.6;
 }
+
+/* Properly spaces the scale numbers alongside the meter channel */
 .scale-numbers:nth-child(1) {
     grid-column: 1;
 }
@@ -545,4 +550,116 @@ button.confirm:active {
 
 .scale-numbers:nth-child(7) {
     grid-column: 18;
+}
+
+/* Main container for deck transport controls */
+.deck-controls {
+    display: flex;
+    align-items: center;
+    background-color: #292725;
+    color: #c8c8be;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.deck-controls > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    min-width: 0;
+    padding-bottom: 11px;
+}
+
+.deck-controls > div:not(.volume) {
+    border-right: 1px solid #777770;
+}
+
+/* Styling for svg elements of the controls such as REW, PLAY, STOP, FF */
+.deck-controls svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+/* Styling for the transport buttons */
+.rew-bt,
+.play-bt,
+.stop-bt,
+.ff-bt {
+    transition:
+        transform 0.08s,
+        box-shadow 0.08s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 75%;
+    height: 32px;
+    background-color: #bcbcb5;
+    border: 1px solid #d6d6ce;
+    border-radius: 4px;
+    box-shadow:
+        0 5px 0 #595954,
+        0 8px 0 3px #171717;
+    cursor: pointer;
+}
+/* Button pressing simulation using shadows and transform */
+.deck-controls button:active {
+    transform: translateY(5px);
+    box-shadow: 0 3px 0 3px #171717;
+}
+
+/* Generates a LED Style representation when PLAY and STOP*/
+/* transport controls are pressed */
+.play-bt::before,
+.stop-bt::before {
+    content: "";
+    width: 30%;
+    height: 6px;
+    border-radius: 2px;
+    background-color: #424940;
+    box-shadow: inset 0 1px 3px #00000060;
+}
+
+/* Lights the LED only when pressed */
+.play-bt:active::before {
+    background-color: lightgreen;
+    box-shadow: 0 0 6px lightgreen;
+}
+
+/* Lights the LED only when pressed */
+.stop-bt:active::before {
+    background-color: #e05252;
+    box-shadow: 0 0 6px #e05252;
+}
+
+/* Stylizes volume knob on right side of transport controls */
+.volume-knob {
+    position: relative;
+    width: 60px;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+    background-color: #bcbcb5;
+    border: 3px solid #777770;
+    border-radius: 50%;
+    box-shadow: 0 4px 0 3px #171717;
+}
+
+.deck-controls > .volume {
+    align-self: flex-end;
+    padding-bottom: 0;
+}
+
+/* Generates small knob position indicator using pseudo-elements */
+.volume-knob::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 5px;
+    height: 16px;
+    background-color: #292725;
+    border-radius: 1px;
+    transform: translateX(-50%);
 }
