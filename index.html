@@ -9,7 +9,8 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
             href="https://fonts.googleapis.com/css2?family=Mohave:ital,wght@0,300..700;1,300..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Shadows+Into+Light&display=swap"
-            rel="stylesheet">
+            rel="stylesheet"
+        />
         <link rel="stylesheet" href="styles.css" />
     </head>
 
@@ -127,7 +128,6 @@
                         />
                     </div>
 
-
                     <div class="upload-confirm">
                         <button class="confirm" type="button">
                             Upload demo
@@ -152,31 +152,73 @@
                         <span class="cassette-title">parque das aves</span>
                         <div class="reels">
                             <div class="reel">
-                                <svg class="reel-mechanism" viewBox="0 0 100 100"
-                                         aria-hidden="true">
-                                        <g fill="#40413e">
-                                            <rect x="43" y="10" width="14" height="80"/>
-                                            <rect x="43" y="10" width="14" height="80"
-                                                  transform="rotate(60 50 50)"/>
-                                            <rect x="43" y="10" width="14" height="80"
-                                                  transform="rotate(120 50 50)"/>
-                                            <circle cx="50" cy="50" r="30"/>
-                                        </g>
-                                    </svg>
+                                <!-- Defines a 100x100 coordinate system -->
+                                <svg
+                                    class="reel-mechanism"
+                                    viewBox="0 0 100 100"
+                                    aria-hidden="true"
+                                >
+                                    <!-- Sets a common fill color for all shapes -->
+                                    <!-- Draws a rectangle using geometric coordinates -->
+                                    <g fill="#40413e">
+                                        <rect
+                                            x="43"
+                                            y="10"
+                                            width="14"
+                                            height="80"
+                                        />
+                                        <!-- Rotates 60 degrees around the center -->
+                                        <rect
+                                            x="43"
+                                            y="10"
+                                            width="14"
+                                            height="80"
+                                            transform="rotate(60 50 50)"
+                                        />
+                                        <!-- Rotates 120 degrees around the center -->
+                                        <rect
+                                            x="43"
+                                            y="10"
+                                            width="14"
+                                            height="80"
+                                            transform="rotate(120 50 50)"
+                                        />
+                                        <!-- Covers the center of the rectangles with a circle -->
+                                        <circle cx="50" cy="50" r="30" />
+                                    </g>
+                                </svg>
                             </div>
                             <div class="tape-window"></div>
                             <div class="reel">
-                                <svg class="reel-mechanism" viewBox="0 0 100 100" /* defines a 100x100 grid.
-                                         aria-hidden="true">
-                                        <g fill="#40413e"> /* sets color for all drawings to avoid individual fill's
-                                            <rect x="43" y="10" width="14" height="80"/>
-                                            <rect x="43" y="10" width="14" height="80" /* rotates 60 degrees from the center of the grid
-                                                  transform="rotate(60 50 50)"/>
-                                            <rect x="43" y="10" width="14" height="80"
-                                                  transform="rotate(120 50 50)"/> /rotates 60 degrees from the center of the grid
-                                            <circle cx="50" cy="50" r="30"/> /cover all rect's with a centered circle
-                                        </g>
-                                    </svg>
+                                <svg
+                                    class="reel-mechanism"
+                                    viewBox="0 0 100 100"
+                                    aria-hidden="true"
+                                >
+                                    <g fill="#40413e">
+                                        <rect
+                                            x="43"
+                                            y="10"
+                                            width="14"
+                                            height="80"
+                                        />
+                                        <rect
+                                            x="43"
+                                            y="10"
+                                            width="14"
+                                            height="80"
+                                            transform="rotate(60 50 50)"
+                                        />
+                                        <rect
+                                            x="43"
+                                            y="10"
+                                            width="14"
+                                            height="80"
+                                            transform="rotate(120 50 50)"
+                                        />
+                                        <circle cx="50" cy="50" r="30" />
+                                    </g>
+                                </svg>
                             </div>
                         </div>
                     </div>
@@ -194,7 +236,7 @@
                     <div class="technical">
                         <span class="mp3">MP3</span>
                         <span class="sample-rate">44.1 kHz</span>
-                        <span class ="bit-depth">320 kbps</span>
+                        <span class="bit-rate">320 kbps</span>
                     </div>
                     <div class="right-info">
                         <div class="demo-duration">
@@ -203,8 +245,9 @@
                         <div class="info">
                             <span class="play">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <polygon points="6,3 21,12 6,21"/>
-                                </svg>PLAY</span>
+                                    <polygon points="6,3 21,12 6,21" /></svg
+                                >PLAY</span
+                            >
                             <span class="line"></span>
                             <span class="stereo">STEREO</span>
                         </div>
@@ -220,7 +263,8 @@
                             <span class="scale-numbers">-10</span>
                             <span class="scale-numbers">-6</span>
                             <span class="scale-numbers">-3</span>
-                            <span class="scale-numbers">0</span></div>
+                            <span class="scale-numbers">0</span>
+                        </div>
                     </div>
                     <div class="meter-channel" data-channel="left">
                         <span class="channel-label">L</span>
@@ -274,31 +318,34 @@
                 <div class="rewind">
                     <span class="rew-text">REW</span>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <polygon points="12,3 2,12 12,21"/>
-                        <polygon points="22,3 12,12 22,21"/>
+                        <polygon points="12,3 2,12 12,21" />
+                        <polygon points="22,3 12,12 22,21" />
                     </svg>
                     <button class="rew-bt"></button>
                 </div>
                 <div class="play">
                     <span class="play-text">PLAY</span>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <polygon points="6,3 21,12 6,21"/>
+                        <polygon points="6,3 21,12 6,21" />
                     </svg>
-                    <button class="play-bt" type="button"
-                            aria-label="Play"></button>
+                    <button
+                        class="play-bt"
+                        type="button"
+                        aria-label="Play"
+                    ></button>
                 </div>
                 <div class="stop">
                     <span class="stop-text">STOP</span>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="4" y="4" width="16" height="16"/>
+                        <rect x="4" y="4" width="16" height="16" />
                     </svg>
                     <button class="stop-bt"></button>
                 </div>
                 <div class="ff">
                     <span class="ff-text">FF</span>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <polygon points="2,3 12,12 2,21"/>
-                        <polygon points="12,3 22,12 12,21"/>
+                        <polygon points="2,3 12,12 2,21" />
+                        <polygon points="12,3 22,12 12,21" />
                     </svg>
                     <button class="ff-bt"></button>
                 </div>

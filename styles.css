@@ -155,7 +155,7 @@ button.cancel:hover {
     font-size: 12px;
 }
 
-/* Cassete color selector - Cycles through five colors based on cassette
+/* Cassette color selector - Cycles through five colors based on cassette
    position as the tape collection grows. */
 
 .tape:nth-child(5n + 1) .cassette {
@@ -223,7 +223,7 @@ button.cancel:hover {
     height: var(--deck-height);
     display: grid;
     grid-template-columns: calc(var(--deck-height) * 100 / 64) 1fr;
-    grid-template-rows: 2fr 1fr;
+    grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
     gap: 15px;
 }
 
@@ -236,13 +236,14 @@ button.cancel:hover {
     background-color: transparent;
 }
 
-/* Main cassete representation */
+/* Main cassette representation */
 .cassette-body {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 100 / 64;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
@@ -251,7 +252,7 @@ button.cancel:hover {
     padding: 15px;
 }
 
-/* Tape label containing demo informations */
+/* Tape label containing demo information */
 .cassette-label {
     display: flex;
     flex-direction: column;
@@ -262,7 +263,6 @@ button.cancel:hover {
     border-radius: 5px 5px 0 0;
     box-sizing: border-box;
     background-color: #e9a326;
-    border-radius: 5px;
     padding: 10px;
 }
 
@@ -345,14 +345,14 @@ button.cancel:hover {
     background-color: rgb(2, 59, 77);
 }
 
-/* Main container for playback informations */
+/* Main container for playback information */
 .playback {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     padding: 0 5px;
     font-family: "Mohave", sans-serif;
-    font-size: 90px;
+    font-size: 65px;
     line-height: 1;
     color: #a1cfc4;
 }
@@ -362,7 +362,7 @@ button.cancel:hover {
     color: lightgoldenrodyellow;
     text-shadow: 0 0 4px rgba(255, 249, 205, 0.42);
 }
-/* Display song format, sample rate and bit-depth */
+/* Display song format, sample rate and bitrate */
 .technical {
     display: flex;
     flex-direction: column;
@@ -376,7 +376,7 @@ button.cancel:hover {
     font-weight: 700;
 }
 
-/* Main container for organizing demo informations on the display */
+/* Main container for organizing demo information on the display */
 .info {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -463,8 +463,7 @@ button.cancel:hover {
     box-shadow: 0 0 5px rgba(144, 238, 144, 0.42);
 }
 
-/* Sets appropriate interval for segment color changing in order to achieve*/
-/* accurate volume representation on both channels of audio meter */
+/* Defines the color pattern for future audio level representation on both channels of the audio meter */
 .meter-segment:nth-child(n + 12):nth-child(-n + 14) {
     background-color: #e9a326;
     box-shadow: 0 0 5px rgba(233, 163, 38, 0.42);
@@ -476,7 +475,7 @@ button.cancel:hover {
 
 /* Stylizes the numbers of the meter-scale */
 /* Not associated with dbfs-scale-meter */
-/* in order to be correctly align with each segment */
+/* in order to be correctly aligned with each segment */
 .numbers,
 .meter-segments {
     display: grid;
@@ -485,7 +484,7 @@ button.cancel:hover {
     flex: 1;
 }
 
-/* Universal selector for border-radius styling on all .tape-deck elements */
+/* Applies border-radius to all direct children of .tape-deck */
 .tape-deck > * {
     border-radius: 5px;
 }
@@ -610,7 +609,7 @@ button.cancel:hover {
     box-shadow: 0 3px 0 3px #171717;
 }
 
-/* Generates a LED Style representation when PLAY and STOP*/
+/* Generates a LED-style representation when PLAY and STOP*/
 /* transport controls are pressed */
 .play-bt::before,
 .stop-bt::before {
@@ -637,7 +636,7 @@ button.cancel:hover {
 /* Stylizes volume knob on right side of transport controls */
 .volume-knob {
     position: relative;
-    width: 60px;
+    width: 50px;
     aspect-ratio: 1 / 1;
     box-sizing: border-box;
     background-color: #bcbcb5;
@@ -647,7 +646,7 @@ button.cancel:hover {
 }
 
 .deck-controls > .volume {
-    align-self: flex-end;
+    align-self: center;
     padding-bottom: 0;
 }
 
@@ -655,10 +654,10 @@ button.cancel:hover {
 .volume-knob::before {
     content: "";
     position: absolute;
-    top: 5px;
+    top: 8%;
     left: 50%;
-    width: 5px;
-    height: 16px;
+    width: 8%;
+    height: 27%;
     background-color: #292725;
     border-radius: 1px;
     transform: translateX(-50%);
